@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="110" viewBox="0 0 920 110" role="img" aria-label="Workflow: download data, clean and explore, test patterns, train models, explain drivers, recommend actions">
+  <style>
+    .box { fill: #eef3fa; stroke: #4C72B0; stroke-width: 1.5; rx: 8; }
+    .t { font-family: sans-serif; font-size: 13px; font-weight: bold; fill: #1a1a1a; text-anchor: middle; }
+    .s { font-family: sans-serif; font-size: 10.5px; fill: #444; text-anchor: middle; }
+    .a { stroke: #C44E52; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C44E52"/></marker></defs>
+  <g>
+    <rect class="box" x="5" y="25" width="135" height="60"/>
+    <text class="t" x="72" y="50">1. Get the data</text>
+    <text class="s" x="72" y="68">IBM sample, verified</text>
+    <rect class="box" x="160" y="25" width="135" height="60"/>
+    <text class="t" x="227" y="50">2. Explore</text>
+    <text class="s" x="227" y="68">who leaves, where?</text>
+    <rect class="box" x="315" y="25" width="135" height="60"/>
+    <text class="t" x="382" y="50">3. Test patterns</text>
+    <text class="s" x="382" y="68">is it real or chance?</text>
+    <rect class="box" x="470" y="25" width="135" height="60"/>
+    <text class="t" x="537" y="50">4. Predict risk</text>
+    <text class="s" x="537" y="68">3 models compared</text>
+    <rect class="box" x="625" y="25" width="135" height="60"/>
+    <text class="t" x="692" y="50">5. Explain drivers</text>
+    <text class="s" x="692" y="68">what matters most?</text>
+    <rect class="box" x="780" y="25" width="135" height="60"/>
+    <text class="t" x="847" y="50">6. Recommend</text>
+    <text class="s" x="847" y="68">actions for HR</text>
+    <path class="a" d="M142,55 L157,55"/><path class="a" d="M297,55 L312,55"/>
+    <path class="a" d="M452,55 L467,55"/><path class="a" d="M607,55 L622,55"/>
+    <path class="a" d="M762,55 L777,55"/>
+  </g>
+</svg>

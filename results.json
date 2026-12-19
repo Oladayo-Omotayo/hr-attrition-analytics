@@ -1,0 +1,613 @@
+{
+  "n_employees": 1470,
+  "n_leavers": 237,
+  "attrition_rate_pct": 16.122448979591837,
+  "n_columns_raw": 35,
+  "missing_values_total": 0,
+  "by_department": [
+    {
+      "Department": "Sales",
+      "n": 446,
+      "leavers": 92,
+      "rate_pct": 20.63
+    },
+    {
+      "Department": "Human Resources",
+      "n": 63,
+      "leavers": 12,
+      "rate_pct": 19.05
+    },
+    {
+      "Department": "Research & Development",
+      "n": 961,
+      "leavers": 133,
+      "rate_pct": 13.84
+    }
+  ],
+  "by_overtime": [
+    {
+      "OverTime": "No",
+      "n": 1054,
+      "leavers": 110,
+      "rate_pct": 10.44
+    },
+    {
+      "OverTime": "Yes",
+      "n": 416,
+      "leavers": 127,
+      "rate_pct": 30.53
+    }
+  ],
+  "by_job_role": [
+    {
+      "JobRole": "Research Director",
+      "n": 80,
+      "leavers": 2,
+      "rate_pct": 2.5
+    },
+    {
+      "JobRole": "Manager",
+      "n": 102,
+      "leavers": 5,
+      "rate_pct": 4.9
+    },
+    {
+      "JobRole": "Healthcare Representative",
+      "n": 131,
+      "leavers": 9,
+      "rate_pct": 6.87
+    },
+    {
+      "JobRole": "Manufacturing Director",
+      "n": 145,
+      "leavers": 10,
+      "rate_pct": 6.9
+    },
+    {
+      "JobRole": "Research Scientist",
+      "n": 292,
+      "leavers": 47,
+      "rate_pct": 16.1
+    },
+    {
+      "JobRole": "Sales Executive",
+      "n": 326,
+      "leavers": 57,
+      "rate_pct": 17.48
+    },
+    {
+      "JobRole": "Human Resources",
+      "n": 52,
+      "leavers": 12,
+      "rate_pct": 23.08
+    },
+    {
+      "JobRole": "Laboratory Technician",
+      "n": 259,
+      "leavers": 62,
+      "rate_pct": 23.94
+    },
+    {
+      "JobRole": "Sales Representative",
+      "n": 83,
+      "leavers": 33,
+      "rate_pct": 39.76
+    }
+  ],
+  "by_job_satisfaction": [
+    {
+      "JobSatisfaction": 1,
+      "n": 289,
+      "leavers": 66,
+      "rate_pct": 22.84
+    },
+    {
+      "JobSatisfaction": 2,
+      "n": 280,
+      "leavers": 46,
+      "rate_pct": 16.43
+    },
+    {
+      "JobSatisfaction": 3,
+      "n": 442,
+      "leavers": 73,
+      "rate_pct": 16.52
+    },
+    {
+      "JobSatisfaction": 4,
+      "n": 459,
+      "leavers": 52,
+      "rate_pct": 11.33
+    }
+  ],
+  "by_marital_status": [
+    {
+      "MaritalStatus": "Single",
+      "n": 470,
+      "leavers": 120,
+      "rate_pct": 25.53
+    },
+    {
+      "MaritalStatus": "Married",
+      "n": 673,
+      "leavers": 84,
+      "rate_pct": 12.48
+    },
+    {
+      "MaritalStatus": "Divorced",
+      "n": 327,
+      "leavers": 33,
+      "rate_pct": 10.09
+    }
+  ],
+  "by_business_travel": [
+    {
+      "BusinessTravel": "Travel_Frequently",
+      "n": 277,
+      "leavers": 69,
+      "rate_pct": 24.91
+    },
+    {
+      "BusinessTravel": "Travel_Rarely",
+      "n": 1043,
+      "leavers": 156,
+      "rate_pct": 14.96
+    },
+    {
+      "BusinessTravel": "Non-Travel",
+      "n": 150,
+      "leavers": 12,
+      "rate_pct": 8.0
+    }
+  ],
+  "by_tenure_band": [
+    {
+      "TenureBand": "0\u20131",
+      "n": 215,
+      "leavers": 75,
+      "rate_pct": 34.88
+    },
+    {
+      "TenureBand": "2\u20133",
+      "n": 255,
+      "leavers": 47,
+      "rate_pct": 18.43
+    },
+    {
+      "TenureBand": "4\u20135",
+      "n": 306,
+      "leavers": 40,
+      "rate_pct": 13.07
+    },
+    {
+      "TenureBand": "6\u201310",
+      "n": 448,
+      "leavers": 55,
+      "rate_pct": 12.28
+    },
+    {
+      "TenureBand": "11+",
+      "n": 246,
+      "leavers": 20,
+      "rate_pct": 8.13
+    }
+  ],
+  "by_income_quartile": [
+    {
+      "IncomeQuartile": "Q1 (lowest)",
+      "n": 369,
+      "leavers": 108,
+      "rate_pct": 29.27
+    },
+    {
+      "IncomeQuartile": "Q2",
+      "n": 366,
+      "leavers": 52,
+      "rate_pct": 14.21
+    },
+    {
+      "IncomeQuartile": "Q3",
+      "n": 367,
+      "leavers": 39,
+      "rate_pct": 10.63
+    },
+    {
+      "IncomeQuartile": "Q4 (highest)",
+      "n": 368,
+      "leavers": 38,
+      "rate_pct": 10.33
+    }
+  ],
+  "by_age_band": [
+    {
+      "AgeBand": "\u226425",
+      "n": 123,
+      "leavers": 44,
+      "rate_pct": 35.77
+    },
+    {
+      "AgeBand": "26\u201335",
+      "n": 606,
+      "leavers": 116,
+      "rate_pct": 19.14
+    },
+    {
+      "AgeBand": "36\u201345",
+      "n": 468,
+      "leavers": 43,
+      "rate_pct": 9.19
+    },
+    {
+      "AgeBand": "46+",
+      "n": 273,
+      "leavers": 34,
+      "rate_pct": 12.45
+    }
+  ],
+  "chi_square_tests": {
+    "OverTime": {
+      "chi2": 87.56429365828768,
+      "dof": 1,
+      "p_value": 8.15842372153832e-21,
+      "cramers_v": 0.24406463632881792
+    },
+    "Department": {
+      "chi2": 10.79600732241067,
+      "dof": 2,
+      "p_value": 0.004525606574479633,
+      "cramers_v": 0.0856984402909795
+    },
+    "JobSatisfaction": {
+      "chi2": 17.505077010348,
+      "dof": 3,
+      "p_value": 0.0005563004510387556,
+      "cramers_v": 0.1091247710343438
+    },
+    "MaritalStatus": {
+      "chi2": 46.163676540848705,
+      "dof": 2,
+      "p_value": 9.45551106034083e-11,
+      "cramers_v": 0.1772113472450737
+    },
+    "BusinessTravel": {
+      "chi2": 24.182413685655174,
+      "dof": 2,
+      "p_value": 5.608614476449931e-06,
+      "cramers_v": 0.12825997643406717
+    },
+    "JobRole": {
+      "chi2": 86.19025367670434,
+      "dof": 8,
+      "p_value": 2.752481638050657e-15,
+      "cramers_v": 0.24214215996065436
+    },
+    "Gender": {
+      "chi2": 1.1169671241970975,
+      "dof": 1,
+      "p_value": 0.29057244902890855,
+      "cramers_v": 0.027565224125453088
+    }
+  },
+  "mann_whitney_tests": {
+    "MonthlyIncome": {
+      "median_leavers": 3202.0,
+      "median_stayers": 5204.0,
+      "mean_leavers": 4787.0928270042195,
+      "mean_stayers": 6832.739659367397,
+      "u_statistic": 100620.5,
+      "p_value": 2.950830917288873e-14,
+      "rank_biserial_r": -0.3113397052231017
+    },
+    "YearsAtCompany": {
+      "median_leavers": 3.0,
+      "median_stayers": 6.0,
+      "mean_leavers": 5.1308016877637135,
+      "mean_stayers": 7.369018653690187,
+      "u_statistic": 102582.0,
+      "p_value": 2.916191369956416e-13,
+      "rank_biserial_r": -0.2979149342449722
+    },
+    "Age": {
+      "median_leavers": 32.0,
+      "median_stayers": 36.0,
+      "mean_leavers": 33.607594936708864,
+      "mean_stayers": 37.561232765612324,
+      "u_statistic": 106859.0,
+      "p_value": 5.304342075341702e-11,
+      "rank_biserial_r": -0.2686425684670164
+    },
+    "DistanceFromHome": {
+      "median_leavers": 9.0,
+      "median_stayers": 7.0,
+      "mean_leavers": 10.632911392405063,
+      "mean_stayers": 8.915652879156529,
+      "u_statistic": 164225.5,
+      "p_value": 0.0023870470273627984,
+      "rank_biserial_r": 0.12398150714698808
+    },
+    "TotalWorkingYears": {
+      "median_leavers": 7.0,
+      "median_stayers": 10.0,
+      "mean_leavers": 8.244725738396625,
+      "mean_stayers": 11.862935928629359,
+      "u_statistic": 100567.0,
+      "p_value": 2.399569364798952e-14,
+      "rank_biserial_r": -0.311705866450392
+    },
+    "YearsSinceLastPromotion": {
+      "median_leavers": 1.0,
+      "median_stayers": 1.0,
+      "mean_leavers": 1.9451476793248945,
+      "mean_stayers": 2.234387672343877,
+      "u_statistic": 134374.0,
+      "p_value": 0.0411791057847264,
+      "rank_biserial_r": -0.08032619147836739
+    }
+  },
+  "overtime_risk_ratio": 2.9252185314685315,
+  "split": {
+    "train_n": 1176,
+    "test_n": 294,
+    "test_leavers": 47,
+    "numeric_features": [
+      "Age",
+      "DailyRate",
+      "DistanceFromHome",
+      "Education",
+      "EnvironmentSatisfaction",
+      "HourlyRate",
+      "JobInvolvement",
+      "JobLevel",
+      "JobSatisfaction",
+      "MonthlyIncome",
+      "MonthlyRate",
+      "NumCompaniesWorked",
+      "PercentSalaryHike",
+      "PerformanceRating",
+      "RelationshipSatisfaction",
+      "StockOptionLevel",
+      "TotalWorkingYears",
+      "TrainingTimesLastYear",
+      "WorkLifeBalance",
+      "YearsAtCompany",
+      "YearsInCurrentRole",
+      "YearsSinceLastPromotion",
+      "YearsWithCurrManager"
+    ],
+    "categorical_features": [
+      "BusinessTravel",
+      "Department",
+      "EducationField",
+      "Gender",
+      "JobRole",
+      "MaritalStatus",
+      "OverTime"
+    ]
+  },
+  "models": {
+    "Logistic regression": {
+      "cv_roc_auc_mean": 0.827286490337519,
+      "cv_roc_auc_std": 0.028340489193929445,
+      "cv_pr_auc_mean": 0.6058279174287123,
+      "cv_pr_auc_std": 0.0817457966522807,
+      "test_roc_auc": 0.8031699543457662,
+      "test_pr_auc": 0.5612212444049638,
+      "test_accuracy": 0.7517006802721088,
+      "test_balanced_accuracy": 0.705788612283573,
+      "test_precision": 0.3488372093023256,
+      "test_recall": 0.6382978723404256,
+      "test_f1": 0.45112781954887216,
+      "confusion_matrix_tn_fp_fn_tp": [
+        191,
+        56,
+        17,
+        30
+      ]
+    },
+    "Random forest": {
+      "cv_roc_auc_mean": 0.8040965357556328,
+      "cv_roc_auc_std": 0.03070149574399361,
+      "cv_pr_auc_mean": 0.5701187013124696,
+      "cv_pr_auc_std": 0.05645679000247154,
+      "test_roc_auc": 0.7982599707123783,
+      "test_pr_auc": 0.4443713255283452,
+      "test_accuracy": 0.8367346938775511,
+      "test_balanced_accuracy": 0.5496597467482126,
+      "test_precision": 0.46153846153846156,
+      "test_recall": 0.1276595744680851,
+      "test_f1": 0.2,
+      "confusion_matrix_tn_fp_fn_tp": [
+        240,
+        7,
+        41,
+        6
+      ]
+    },
+    "Gradient boosting": {
+      "cv_roc_auc_mean": 0.8140793454178441,
+      "cv_roc_auc_std": 0.017323001815163417,
+      "cv_pr_auc_mean": 0.5952800622165532,
+      "cv_pr_auc_std": 0.04014060088602958,
+      "test_roc_auc": 0.8102334395727453,
+      "test_pr_auc": 0.4822895369855634,
+      "test_accuracy": 0.8571428571428571,
+      "test_balanced_accuracy": 0.5962615212335257,
+      "test_precision": 0.6666666666666666,
+      "test_recall": 0.2127659574468085,
+      "test_f1": 0.3225806451612903,
+      "confusion_matrix_tn_fp_fn_tp": [
+        242,
+        5,
+        37,
+        10
+      ]
+    }
+  },
+  "dummy_all_stay_accuracy": 0.8401360544217686,
+  "drivers": {
+    "logreg_top_odds_ratios": [
+      {
+        "feature": "cat__JobRole_Research Director",
+        "coefficient": -1.466,
+        "odds_ratio": 0.231
+      },
+      {
+        "feature": "cat__JobRole_Laboratory Technician",
+        "coefficient": 1.194,
+        "odds_ratio": 3.301
+      },
+      {
+        "feature": "cat__JobRole_Sales Representative",
+        "coefficient": 1.121,
+        "odds_ratio": 3.067
+      },
+      {
+        "feature": "cat__BusinessTravel_Non-Travel",
+        "coefficient": -0.994,
+        "odds_ratio": 0.37
+      },
+      {
+        "feature": "cat__OverTime_No",
+        "coefficient": -0.893,
+        "odds_ratio": 0.41
+      },
+      {
+        "feature": "cat__EducationField_Other",
+        "coefficient": -0.798,
+        "odds_ratio": 0.45
+      },
+      {
+        "feature": "cat__BusinessTravel_Travel_Frequently",
+        "coefficient": 0.788,
+        "odds_ratio": 2.198
+      },
+      {
+        "feature": "cat__OverTime_Yes",
+        "coefficient": 0.762,
+        "odds_ratio": 2.142
+      },
+      {
+        "feature": "cat__EducationField_Human Resources",
+        "coefficient": 0.721,
+        "odds_ratio": 2.057
+      },
+      {
+        "feature": "cat__JobRole_Healthcare Representative",
+        "coefficient": -0.647,
+        "odds_ratio": 0.524
+      },
+      {
+        "feature": "num__TotalWorkingYears",
+        "coefficient": -0.62,
+        "odds_ratio": 0.538
+      },
+      {
+        "feature": "num__JobLevel",
+        "coefficient": 0.607,
+        "odds_ratio": 1.836
+      }
+    ],
+    "rf_top_importances": [
+      {
+        "feature": "num__MonthlyIncome",
+        "importance": 0.075
+      },
+      {
+        "feature": "num__Age",
+        "importance": 0.0619
+      },
+      {
+        "feature": "num__TotalWorkingYears",
+        "importance": 0.0556
+      },
+      {
+        "feature": "num__DailyRate",
+        "importance": 0.0482
+      },
+      {
+        "feature": "num__YearsAtCompany",
+        "importance": 0.0475
+      },
+      {
+        "feature": "num__DistanceFromHome",
+        "importance": 0.0424
+      },
+      {
+        "feature": "num__HourlyRate",
+        "importance": 0.0423
+      },
+      {
+        "feature": "num__MonthlyRate",
+        "importance": 0.0411
+      },
+      {
+        "feature": "num__NumCompaniesWorked",
+        "importance": 0.038
+      },
+      {
+        "feature": "num__YearsWithCurrManager",
+        "importance": 0.0372
+      },
+      {
+        "feature": "num__StockOptionLevel",
+        "importance": 0.0351
+      },
+      {
+        "feature": "cat__OverTime_Yes",
+        "importance": 0.033
+      }
+    ],
+    "rf_permutation_importance_top": [
+      {
+        "feature": "OverTime",
+        "roc_auc_drop_mean": 0.1034,
+        "roc_auc_drop_std": 0.0096
+      },
+      {
+        "feature": "JobSatisfaction",
+        "roc_auc_drop_mean": 0.0201,
+        "roc_auc_drop_std": 0.006
+      },
+      {
+        "feature": "StockOptionLevel",
+        "roc_auc_drop_mean": 0.0167,
+        "roc_auc_drop_std": 0.0059
+      },
+      {
+        "feature": "BusinessTravel",
+        "roc_auc_drop_mean": 0.0081,
+        "roc_auc_drop_std": 0.003
+      },
+      {
+        "feature": "MaritalStatus",
+        "roc_auc_drop_mean": 0.0081,
+        "roc_auc_drop_std": 0.0036
+      },
+      {
+        "feature": "DistanceFromHome",
+        "roc_auc_drop_mean": 0.008,
+        "roc_auc_drop_std": 0.0017
+      },
+      {
+        "feature": "JobInvolvement",
+        "roc_auc_drop_mean": 0.0074,
+        "roc_auc_drop_std": 0.003
+      },
+      {
+        "feature": "JobLevel",
+        "roc_auc_drop_mean": 0.0067,
+        "roc_auc_drop_std": 0.0109
+      },
+      {
+        "feature": "YearsSinceLastPromotion",
+        "roc_auc_drop_mean": 0.0057,
+        "roc_auc_drop_std": 0.0009
+      },
+      {
+        "feature": "RelationshipSatisfaction",
+        "roc_auc_drop_mean": 0.0043,
+        "roc_auc_drop_std": 0.0038
+      }
+    ]
+  }
+}
