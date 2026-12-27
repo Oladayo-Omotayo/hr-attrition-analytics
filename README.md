@@ -38,7 +38,7 @@ for — they should not be read as facts about IBM or any real workforce.
 - **Overtime is the single clearest warning sign.** 30.5% of employees who
   worked overtime left, compared with 10.4% of those who did not — about
   **2.9 times the rate**.
-- **People leave early.** 34.9% of employees in their first year left,
+- **People leave early.** 34.9% of employees in their 0–1 recorded years at the company left,
   falling steadily to 8.1% among those with 11+ years at the company.
   Leavers had a median tenure of 3 years, versus 6 years for stayers.
 - **Lower pay goes with higher attrition.** 29.3% of the lowest-paid quarter
@@ -153,7 +153,7 @@ variables, so the permutation results are the more trustworthy guide.
 1. **Tackle sustained overtime first** — cap or rotate it in the teams where
    it concentrates, add headcount where overtime is structural, and track
    overtime hours alongside attrition monthly.
-2. **Fix the first year** — structured onboarding, a named mentor, and
+2. **Fix the 0–1 recorded years at the company** — structured onboarding, a named mentor, and
    stay-interviews at 3, 6 and 12 months; early-tenure attrition (34.9%) is
    the largest single pool of losses.
 3. **Audit pay where risk is highest** — the lowest income quartile (29.3%
