@@ -386,12 +386,12 @@
   },
   "models": {
     "Logistic regression": {
-      "cv_roc_auc_mean": 0.827286490337519,
-      "cv_roc_auc_std": 0.028340489193929445,
-      "cv_pr_auc_mean": 0.6058279174287123,
-      "cv_pr_auc_std": 0.0817457966522807,
-      "test_roc_auc": 0.8031699543457662,
-      "test_pr_auc": 0.5612212444049638,
+      "cv_roc_auc_mean": 0.8275791578623531,
+      "cv_roc_auc_std": 0.028534416924430508,
+      "cv_pr_auc_mean": 0.6072691530156604,
+      "cv_pr_auc_std": 0.08239419347715683,
+      "test_roc_auc": 0.8017055732621241,
+      "test_pr_auc": 0.559788071120229,
       "test_accuracy": 0.7517006802721088,
       "test_balanced_accuracy": 0.705788612283573,
       "test_precision": 0.3488372093023256,
@@ -445,66 +445,76 @@
   },
   "dummy_all_stay_accuracy": 0.8401360544217686,
   "drivers": {
+    "logreg_reference_categories": {
+      "BusinessTravel": "Non-Travel",
+      "Department": "Research & Development",
+      "EducationField": "Life Sciences",
+      "Gender": "Female",
+      "JobRole": "Sales Executive",
+      "MaritalStatus": "Married",
+      "OverTime": "No"
+    },
+    "logreg_odds_ratio_interpretation": "Each categorical odds ratio compares the named category with the reference category for that feature in logreg_reference_categories (the dropped one-hot level), holding the other features fixed. Numeric features are standard-scaled, so their odds ratios are per 1 standard-deviation increase.",
     "logreg_top_odds_ratios": [
       {
-        "feature": "cat__JobRole_Research Director",
-        "coefficient": -1.466,
-        "odds_ratio": 0.231
-      },
-      {
-        "feature": "cat__JobRole_Laboratory Technician",
-        "coefficient": 1.194,
-        "odds_ratio": 3.301
-      },
-      {
-        "feature": "cat__JobRole_Sales Representative",
-        "coefficient": 1.121,
-        "odds_ratio": 3.067
-      },
-      {
-        "feature": "cat__BusinessTravel_Non-Travel",
-        "coefficient": -0.994,
-        "odds_ratio": 0.37
-      },
-      {
-        "feature": "cat__OverTime_No",
-        "coefficient": -0.893,
-        "odds_ratio": 0.41
-      },
-      {
-        "feature": "cat__EducationField_Other",
-        "coefficient": -0.798,
-        "odds_ratio": 0.45
+        "feature": "cat__OverTime_Yes",
+        "coefficient": 1.626,
+        "odds_ratio": 5.083
       },
       {
         "feature": "cat__BusinessTravel_Travel_Frequently",
-        "coefficient": 0.788,
-        "odds_ratio": 2.198
+        "coefficient": 1.609,
+        "odds_ratio": 4.999
       },
       {
-        "feature": "cat__OverTime_Yes",
-        "coefficient": 0.762,
-        "odds_ratio": 2.142
+        "feature": "cat__JobRole_Research Director",
+        "coefficient": -1.453,
+        "odds_ratio": 0.234
+      },
+      {
+        "feature": "cat__JobRole_Sales Representative",
+        "coefficient": 1.2,
+        "odds_ratio": 3.32
+      },
+      {
+        "feature": "cat__JobRole_Laboratory Technician",
+        "coefficient": 1.189,
+        "odds_ratio": 3.284
+      },
+      {
+        "feature": "cat__BusinessTravel_Travel_Rarely",
+        "coefficient": 0.917,
+        "odds_ratio": 2.503
       },
       {
         "feature": "cat__EducationField_Human Resources",
-        "coefficient": 0.721,
-        "odds_ratio": 2.057
+        "coefficient": 0.899,
+        "odds_ratio": 2.457
       },
       {
         "feature": "cat__JobRole_Healthcare Representative",
-        "coefficient": -0.647,
-        "odds_ratio": 0.524
+        "coefficient": -0.639,
+        "odds_ratio": 0.528
+      },
+      {
+        "feature": "cat__EducationField_Other",
+        "coefficient": -0.619,
+        "odds_ratio": 0.539
       },
       {
         "feature": "num__TotalWorkingYears",
-        "coefficient": -0.62,
-        "odds_ratio": 0.538
+        "coefficient": -0.61,
+        "odds_ratio": 0.543
       },
       {
         "feature": "num__JobLevel",
-        "coefficient": 0.607,
-        "odds_ratio": 1.836
+        "coefficient": 0.598,
+        "odds_ratio": 1.819
+      },
+      {
+        "feature": "cat__JobRole_Human Resources",
+        "coefficient": 0.559,
+        "odds_ratio": 1.75
       }
     ],
     "rf_top_importances": [

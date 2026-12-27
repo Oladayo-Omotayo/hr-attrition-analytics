@@ -118,7 +118,7 @@ nobody — so ROC-AUC, PR-AUC (average precision) and recall are reported.
 
 | Model | CV ROC-AUC | CV PR-AUC | Test ROC-AUC | Test PR-AUC | Test recall | Test precision | Test F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Logistic regression | 0.827 ± 0.028 | 0.606 ± 0.082 | 0.803 | 0.561 | 0.638 | 0.349 | 0.451 |
+| Logistic regression | 0.828 ± 0.029 | 0.607 ± 0.082 | 0.802 | 0.560 | 0.638 | 0.349 | 0.451 |
 | Gradient boosting | 0.814 ± 0.017 | 0.595 ± 0.040 | 0.810 | 0.482 | 0.213 | 0.667 | 0.323 |
 | Random forest | 0.804 ± 0.031 | 0.570 ± 0.056 | 0.798 | 0.444 | 0.128 | 0.462 | 0.200 |
 
@@ -140,13 +140,24 @@ business decision, not a modelling default.
 Permutation importance on the held-out test set (random forest) puts
 **OverTime far ahead of everything else**: shuffling it drops ROC-AUC by
 0.103, versus 0.020 for JobSatisfaction and 0.017 for StockOptionLevel.
-Logistic-regression odds ratios tell a consistent story — higher odds of
-leaving for Laboratory Technicians (OR 3.30), Sales Representatives
-(OR 3.07), frequent travellers (OR 2.20) and overtime workers (OR 2.14),
-and lower odds with more total working years (OR 0.54 per standard
-deviation). Random-forest impurity importance ranks MonthlyIncome, Age and
-TotalWorkingYears highest, but that measure is biased towards continuous
-variables, so the permutation results are the more trustworthy guide.
+Logistic-regression odds ratios tell a consistent story. Each categorical
+odds ratio compares the named category with an explicit **reference
+category** for that feature (the one-hot level dropped from the logistic
+regression), holding the other features fixed. The reference categories are:
+BusinessTravel = Non-Travel, Department = Research & Development,
+EducationField = Life Sciences, Gender = Female, JobRole = Sales Executive,
+MaritalStatus = Married and OverTime = No. Against those references, the
+odds of leaving are higher for overtime workers (OverTime = Yes vs No,
+OR 5.08), frequent travellers (Travel_Frequently vs Non-Travel, OR 5.00;
+Travel_Rarely vs Non-Travel, OR 2.50), Sales Representatives (vs Sales
+Executive, OR 3.32) and Laboratory Technicians (vs Sales Executive,
+OR 3.28), and lower for Research Directors (vs Sales Executive, OR 0.23).
+Numeric features are standard-scaled, so their odds ratios are per
+1 standard-deviation increase: more total working years go with lower odds
+(OR 0.54 per standard deviation). Random-forest impurity importance ranks
+MonthlyIncome, Age and TotalWorkingYears highest, but that measure is
+biased towards continuous variables, so the permutation results are the
+more trustworthy guide.
 
 ## Recommendations
 
@@ -197,9 +208,16 @@ variables, so the permutation results are the more trustworthy guide.
   class-weighted) and gradient boosting (200 trees), each in a scikit-learn
   pipeline with median/mode imputation, standard scaling for numeric
   features and one-hot encoding for categorical features. Stratified 80/20
-  split, seed 42; 5-fold cross-validation on the training set.
-- Drivers: logistic-regression odds ratios, random-forest impurity
-  importance, and permutation importance on the test set.
+  split, seed 42; 5-fold cross-validation on the training set. The logistic
+  regression drops one explicit reference category per categorical feature
+  (listed under "What drives the predictions" and in `results.json` as
+  `drivers.logreg_reference_categories`), so its odds ratios are each
+  category versus that reference; the tree models keep the full one-hot
+  encoding, as they have no coefficients to interpret against a reference.
+- Drivers: logistic-regression odds ratios (categorical: versus the
+  reference category above; numeric: per 1 standard-deviation increase),
+  random-forest impurity importance, and permutation importance on the
+  test set.
 - All figures are SVG; every number quoted above is written to
   `results.json` by the training script.
 

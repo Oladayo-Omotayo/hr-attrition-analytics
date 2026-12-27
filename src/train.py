@@ -236,31 +236,62 @@ def eda(df: pd.DataFrame) -> dict:
 DROP = ["Attrition", "AttritionFlag", "EmployeeNumber", "EmployeeCount",
         "StandardHours", "Over18"]  # target, ID and constant columns
 
+# Explicit reference (baseline) category for every categorical feature.
+# The logistic-regression pipeline's one-hot encoder drops exactly this level,
+# so each categorical logistic-regression coefficient / odds ratio compares
+# the named category against its reference below (holding the other features
+# fixed), instead of being an uninterpretable full-dummy coefficient.
+# References are the natural "none" level where one exists (no travel, no
+# overtime), otherwise a large, stable group. Numeric features are
+# standard-scaled, so their odds ratios are per 1 standard-deviation increase.
+# The tree models keep the full one-hot encoding: they have no coefficients to
+# interpret against a reference, and dropping a level only removes a split
+# they could otherwise use.
+REFERENCE_CATEGORIES = {
+    "BusinessTravel": "Non-Travel",
+    "Department": "Research & Development",
+    "EducationField": "Life Sciences",
+    "Gender": "Female",
+    "JobRole": "Sales Executive",
+    "MaritalStatus": "Married",
+    "OverTime": "No",
+}
+
 
 def build_models(numeric: list[str], categorical: list[str]) -> dict[str, Pipeline]:
-    pre = ColumnTransformer(
-        [
-            ("num", Pipeline([("imputer", SimpleImputer(strategy="median")),
-                              ("scaler", StandardScaler())]), numeric),
-            ("cat", Pipeline([("imputer", SimpleImputer(strategy="most_frequent")),
-                              ("onehot", OneHotEncoder(handle_unknown="ignore"))]),
-             categorical),
-        ]
-    )
+    def preprocessor(drop_reference: bool) -> ColumnTransformer:
+        return ColumnTransformer(
+            [
+                ("num", Pipeline([("imputer", SimpleImputer(strategy="median")),
+                                  ("scaler", StandardScaler())]), numeric),
+                ("cat", Pipeline([("imputer", SimpleImputer(strategy="most_frequent")),
+                                  ("onehot", OneHotEncoder(
+                                      handle_unknown="ignore",
+                                      # For logistic regression, drop the
+                                      # explicit reference level of each
+                                      # categorical feature (see above),
+                                      # aligned with `categorical` order.
+                                      drop=([REFERENCE_CATEGORIES[c]
+                                             for c in categorical]
+                                            if drop_reference else None)))]),
+                 categorical),
+            ]
+        )
+
     return {
         "Logistic regression": Pipeline([
-            ("prep", pre),
+            ("prep", preprocessor(drop_reference=True)),
             ("clf", LogisticRegression(max_iter=2000, class_weight="balanced",
                                        random_state=RANDOM_STATE)),
         ]),
         "Random forest": Pipeline([
-            ("prep", pre),
+            ("prep", preprocessor(drop_reference=False)),
             ("clf", RandomForestClassifier(n_estimators=300, min_samples_leaf=2,
                                            class_weight="balanced_subsample",
                                            random_state=RANDOM_STATE)),
         ]),
         "Gradient boosting": Pipeline([
-            ("prep", pre),
+            ("prep", preprocessor(drop_reference=False)),
             ("clf", GradientBoostingClassifier(n_estimators=200, learning_rate=0.05,
                                                max_depth=3,
                                                random_state=RANDOM_STATE)),
@@ -307,6 +338,14 @@ def drivers(models: dict, X_test, y_test) -> dict:
     odds = pd.DataFrame({"feature": names, "coefficient": coefs})
     odds["odds_ratio"] = np.exp(odds["coefficient"])
     odds = odds.reindex(odds["coefficient"].abs().sort_values(ascending=False).index)
+    out["logreg_reference_categories"] = dict(REFERENCE_CATEGORIES)
+    out["logreg_odds_ratio_interpretation"] = (
+        "Each categorical odds ratio compares the named category with the "
+        "reference category for that feature in logreg_reference_categories "
+        "(the dropped one-hot level), holding the other features fixed. "
+        "Numeric features are standard-scaled, so their odds ratios are per "
+        "1 standard-deviation increase."
+    )
     out["logreg_top_odds_ratios"] = odds.head(12).round(3).to_dict("records")
 
     rf = models["Random forest"]
@@ -329,13 +368,21 @@ def drivers(models: dict, X_test, y_test) -> dict:
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.6))
     top_or = odds.head(10).iloc[::-1]
     colours = [COLOURS["leave"] if c > 0 else COLOURS["stay"] for c in top_or["coefficient"]]
-    axes[0].barh(top_or["feature"].str.replace("num__", "", regex=False)
-                 .str.replace("cat__", "", regex=False),
+
+    def or_label(feature: str) -> str:
+        """Label an odds ratio with what it is compared against."""
+        if feature.startswith("cat__"):
+            variable, _, category = feature[len("cat__"):].partition("_")
+            return f"{variable}={category}\n(vs {REFERENCE_CATEGORIES[variable]})"
+        return f"{feature[len('num__'):]} (per 1 SD)"
+
+    axes[0].barh([or_label(f) for f in top_or["feature"]],
                  top_or["odds_ratio"], color=colours)
     axes[0].axvline(1, color=COLOURS["grey"], ls="--")
     axes[0].set_xscale("log")
-    axes[0].set_title("Logistic regression: odds ratios\n(top 10 by |coefficient|, log scale)")
-    axes[0].set_xlabel("Odds ratio for leaving (>1 = higher odds)")
+    axes[0].set_title("Logistic regression: odds ratios vs reference category\n"
+                      "(top 10 by |coefficient|, log scale)")
+    axes[0].set_xlabel("Odds ratio for leaving vs reference (>1 = higher odds)")
     top_imp = imp.head(10).iloc[::-1]
     axes[1].barh(top_imp["feature"].str.replace("num__", "", regex=False)
                  .str.replace("cat__", "", regex=False),
